@@ -1,6 +1,6 @@
 #include <string>
-#include "../../util/registry.hpp"
-#include "../../util/util.hpp"
+#include "util/registry.hpp"
+#include "util/util.hpp"
 using namespace std;
 
 // ---- Day-specific solutions ----
@@ -19,10 +19,4 @@ static string solvePart2(const string& input) {
 
 // ---- Auto-registration ----
 
-struct AutoRegister{{YEAR}}Day{{DAY}} {
-    AutoRegister{{YEAR}}Day{{DAY}}() {
-        registerSolution({{YEAR}}, {{DAY}}, solvePart1, solvePart2);
-    }
-};
-
-static AutoRegister{{YEAR}}Day{{DAY}} regInstance;
+REGISTER_SOLUTION({{YEAR}}, {{DAY}}, solvePart1, solvePart2);

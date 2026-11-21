@@ -1,7 +1,7 @@
 #include <pthread.h>
 #include <string>
-#include "../../util/registry.hpp"
-#include "../../util/util.hpp"
+#include "util/registry.hpp"
+#include "util/util.hpp"
 #include <queue>
 using namespace std;
 
@@ -90,10 +90,4 @@ static string solvePart2(const string& input) {
 
 // ---- Auto-registration ----
 
-struct AutoRegister2025Day4 {
-    AutoRegister2025Day4() {
-        registerSolution(2025, 4, solvePart1, solvePart2);
-    }
-};
-
-static AutoRegister2025Day4 regInstance;
+REGISTER_SOLUTION(2025, 4, solvePart1, solvePart2);

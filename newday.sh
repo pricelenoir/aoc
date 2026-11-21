@@ -1,18 +1,27 @@
 #!/bin/bash
+# Scaffolds <year>/day<##>/ and downloads the puzzle input if a session cookie is available.
+#
+# Session cookie (from adventofcode.com's "session" cookie in your browser), first found wins:
+#   - $AOC_SESSION environment variable
+#   - ~/.config/aoc/session file
+# AoC asks automated tools to identify themselves; set AOC_USER_AGENT to e.g.
+# "github.com/<you>/aoc by <your-email>" to include your contact info.
 
 if [ "$#" -ne 2 ]; then
     echo "Usage: ./newday.sh <year> <day>"
     exit 1
 fi
 
-YEAR=$1
-DAY=$(printf "%d" $2)  # Convert to integer to strip leading zeros
-DAY_PADDED=$(printf "%02d" $DAY)  # Pad to 2 digits
+cd "$(dirname "$0")" || exit 1
 
-# Validate year must be current year
+YEAR=$1
+DAY=$((10#$2))  # Convert to integer to strip leading zeros
+DAY_PADDED=$(printf "%02d" "$DAY")  # Pad to 2 digits
+
+# Validate year (AoC started in 2015)
 CURRENT_YEAR=$(date +%Y)
-if [ "$YEAR" -ne "$CURRENT_YEAR" ]; then
-    echo "Error: ${YEAR} is not the current year"
+if [ "$YEAR" -lt 2015 ] || [ "$YEAR" -gt "$CURRENT_YEAR" ]; then
+    echo "Error: Year must be between 2015 and ${CURRENT_YEAR}"
     exit 1
 fi
 
@@ -22,18 +31,8 @@ if [ "$DAY" -lt 1 ] || [ "$DAY" -gt 25 ]; then
     exit 1
 fi
 
-YEAR_DIR="${YEAR}"
-DAY_DIR="${YEAR_DIR}/day${DAY_PADDED}"
-
-# Create year directory if it doesn't exist
-if [ ! -d "$YEAR_DIR" ]; then
-    mkdir -p "$YEAR_DIR"
-fi
-
-# Create day directory if it doesn't exist
-if [ ! -d "$DAY_DIR" ]; then
-    mkdir -p "$DAY_DIR"
-fi
+DAY_DIR="${YEAR}/day${DAY_PADDED}"
+mkdir -p "$DAY_DIR"
 
 # Create solution.cpp from template
 SOLUTION_FILE="${DAY_DIR}/solution.cpp"
@@ -49,8 +48,33 @@ if [ ! -f "$PROBLEM_FILE" ]; then
         templates/problem.md.template > "$PROBLEM_FILE"
 fi
 
-# Create empty input.txt
+# Create empty example.txt for the puzzle's sample input
+EXAMPLE_FILE="${DAY_DIR}/example.txt"
+[ -f "$EXAMPLE_FILE" ] || touch "$EXAMPLE_FILE"
+
+# Download input.txt (or create it empty if no session cookie is set)
 INPUT_FILE="${DAY_DIR}/input.txt"
-if [ ! -f "$INPUT_FILE" ]; then
-    touch "$INPUT_FILE"
+if [ ! -s "$INPUT_FILE" ]; then
+    SESSION=${AOC_SESSION:-}
+    if [ -z "$SESSION" ] && [ -f "$HOME/.config/aoc/session" ]; then
+        SESSION=$(tr -d '[:space:]' < "$HOME/.config/aoc/session")
+    fi
+
+    if [ -n "$SESSION" ]; then
+        if curl -fsS --cookie "session=${SESSION}" \
+                -A "${AOC_USER_AGENT:-aoc-newday.sh}" \
+                -o "$INPUT_FILE" \
+                "https://adventofcode.com/${YEAR}/day/${DAY}/input"; then
+            echo "Downloaded input to ${INPUT_FILE}"
+        else
+            echo "Warning: could not download input (puzzle not unlocked yet, or session expired?)"
+            rm -f "$INPUT_FILE"
+            touch "$INPUT_FILE"
+        fi
+    else
+        touch "$INPUT_FILE"
+        echo "No AOC_SESSION set; paste your input into ${INPUT_FILE}"
+    fi
 fi
+
+echo "Created ${DAY_DIR}"

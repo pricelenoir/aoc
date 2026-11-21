@@ -1,6 +1,6 @@
 #include <string>
-#include "../../util/registry.hpp"
-#include "../../util/util.hpp"
+#include "util/registry.hpp"
+#include "util/util.hpp"
 #include <unordered_set>
 using namespace std;
 
@@ -80,10 +80,4 @@ static string solvePart2(const string& input) {
 
 // ---- Auto-registration ----
 
-struct AutoRegister2025Day7 {
-    AutoRegister2025Day7() {
-        registerSolution(2025, 7, solvePart1, solvePart2);
-    }
-};
-
-static AutoRegister2025Day7 regInstance;
+REGISTER_SOLUTION(2025, 7, solvePart1, solvePart2);

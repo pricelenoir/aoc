@@ -35,10 +35,35 @@ std::string trim(const std::string& s) {
     size_t start = 0;
     while (start < s.size() && std::isspace((unsigned char)s[start])) start++;
 
-    size_t end = s.size() - 1;
-    while (end > start && std::isspace((unsigned char)s[end])) end--;
+    size_t end = s.size();
+    while (end > start && std::isspace((unsigned char)s[end - 1])) end--;
 
-    return s.substr(start, end - start + 1);
+    return s.substr(start, end - start);
+}
+
+std::vector<long long> ints(const std::string& s) {
+    std::vector<long long> out;
+    size_t i = 0;
+    while (i < s.size()) {
+        bool isDigit = std::isdigit((unsigned char)s[i]);
+        bool isMinus = s[i] == '-' && i + 1 < s.size()
+                       && std::isdigit((unsigned char)s[i + 1])
+                       && (i == 0 || !std::isdigit((unsigned char)s[i - 1]));
+        if (!isDigit && !isMinus) {
+            i++;
+            continue;
+        }
+
+        size_t j = isMinus ? i + 1 : i;
+        long long value = 0;
+        while (j < s.size() && std::isdigit((unsigned char)s[j])) {
+            value = value * 10 + (s[j] - '0');
+            j++;
+        }
+        out.push_back(isMinus ? -value : value);
+        i = j;
+    }
+    return out;
 }
 
 } // namespace util

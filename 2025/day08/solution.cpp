@@ -2,8 +2,8 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
-#include "../../util/registry.hpp"
-#include "../../util/util.hpp"
+#include "util/registry.hpp"
+#include "util/util.hpp"
 using namespace std;
 
 // ---- Day-specific solutions ----
@@ -221,10 +221,4 @@ static string solvePart2(const string& input) {
 
 // ---- Auto-registration ----
 
-struct AutoRegister2025Day8 {
-    AutoRegister2025Day8() {
-        registerSolution(2025, 8, solvePart1, solvePart2);
-    }
-};
-
-static AutoRegister2025Day8 regInstance;
+REGISTER_SOLUTION(2025, 8, solvePart1, solvePart2);
