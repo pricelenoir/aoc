@@ -25,3 +25,10 @@ make
 ./aoc <year> <day>            # runs on input.txt
 ./aoc <year> <day> example    # runs on example.txt (any <name>.txt in the day dir works)
 ```
+
+Wrong answer and suspect an out-of-bounds read? Rebuild with sanitizers,
+which stop at the exact bad line:
+```bash
+make clean && make EXTRA="-g -fsanitize=address,undefined"
+make clean && make            # back to the normal build
+```

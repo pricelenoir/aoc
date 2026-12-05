@@ -12,6 +12,11 @@ if [ "$#" -ne 2 ]; then
     exit 1
 fi
 
+if ! [[ $1 =~ ^[0-9]+$ && $2 =~ ^[0-9]+$ ]]; then
+    echo "Error: year and day must be numbers"
+    exit 1
+fi
+
 cd "$(dirname "$0")" || exit 1
 
 YEAR=$1
@@ -61,7 +66,8 @@ if [ ! -s "$INPUT_FILE" ]; then
     fi
 
     if [ -n "$SESSION" ]; then
-        if curl -fsS --cookie "session=${SESSION}" \
+        # Cookie goes in via stdin so it never shows up in `ps`
+        if printf 'Cookie: session=%s\n' "$SESSION" | curl -fsS -H @- \
                 -A "${AOC_USER_AGENT:-aoc-newday.sh}" \
                 -o "$INPUT_FILE" \
                 "https://adventofcode.com/${YEAR}/day/${DAY}/input"; then

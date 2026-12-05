@@ -1,9 +1,7 @@
 #include "util.hpp"
 #include <fstream>
 #include <sstream>
-#include <algorithm>
 #include <cctype>
-#include <sys/stat.h>
 
 namespace util {
 

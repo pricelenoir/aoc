@@ -9,7 +9,7 @@ using namespace std;
 static string solvePart1(const string& input) {
     // Parse input to build adjacency list
     map<string, vector<string>> graph;
-    auto lines = util::split(input, '\n');
+    auto lines = util::splitLines(input);
 
     for (const auto& line : lines) {
         if (line.empty()) continue;
@@ -57,7 +57,7 @@ static string solvePart1(const string& input) {
 static string solvePart2(const string& input) {
     // Parse input to build adjacency list
     map<string, vector<string>> graph;
-    auto lines = util::split(input, '\n');
+    auto lines = util::splitLines(input);
 
     for (const auto& line : lines) {
         if (line.empty()) continue;

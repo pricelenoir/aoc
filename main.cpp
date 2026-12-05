@@ -12,6 +12,16 @@ static double elapsedMs(Clock::time_point start) {
 }
 
 int main(int argc, char** argv) {
+    int year = 0, day = 0;
+    try {
+        if (argc >= 3) {
+            year = std::stoi(argv[1]);
+            day  = std::stoi(argv[2]);
+        }
+    } catch (const std::exception&) {
+        argc = 0;  // fall through to the usage message
+    }
+
     if (argc < 3 || argc > 4) {
         std::cerr << "Usage: ./aoc <year> <day> [input-name]\n"
                   << "  input-name defaults to \"input\" (reads <year>/day<##>/input.txt);\n"
@@ -19,8 +29,6 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    int year = std::stoi(argv[1]);
-    int day  = std::stoi(argv[2]);
     std::string inputName = argc == 4 ? argv[3] : "input";
 
     auto& reg = getRegistry();

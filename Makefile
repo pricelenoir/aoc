@@ -1,5 +1,6 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -I. -MMD -MP
+# Shared with clangd via compile_flags.txt; EXTRA is for one-off flags (see README)
+CXXFLAGS = $(shell cat compile_flags.txt) -O2 -MMD -MP $(EXTRA)
 TARGET = aoc
 OBJ_DIR = obj
 

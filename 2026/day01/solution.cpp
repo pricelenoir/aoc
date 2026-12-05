@@ -9,7 +9,7 @@ using namespace std;
 // ---- Day-specific solutions ----
 
 static string solvePart1(const string& input) {
-    auto lines = util::split(input, '\n');
+    auto lines = util::splitLines(input);
     std::unordered_map<std::string, int> mapCount;
     for (const auto& line : lines) {
         if (mapCount.find(line) != mapCount.end()) {
@@ -39,7 +39,7 @@ static string solvePart1(const string& input) {
 }
 
 static string solvePart2(const string& input) {
-    auto lines = util::split(input, '\n');
+    auto lines = util::splitLines(input);
     std::unordered_map<std::string, int> mapCount;
     for (const auto& line : lines) {
         if (mapCount.find(line) != mapCount.end()) {
