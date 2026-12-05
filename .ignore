@@ -1,2 +1,0 @@
-# Let rg/fd (Telescope) see puzzle text that .gitignore keeps out of git
-!*/day*/problem.md

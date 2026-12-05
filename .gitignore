@@ -12,7 +12,6 @@ aoc
 # macOS
 .DS_Store
 
-# Puzzle content (AoC asks that inputs and puzzle text not be published)
+# Puzzle inputs (not committed)
 */day*/input*.txt
 */day*/example*.txt
-*/day*/problem.md

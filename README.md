@@ -16,8 +16,7 @@ This creates:
 To auto-download inputs, put your adventofcode.com `session` cookie in
 `~/.config/aoc/session` or the `AOC_SESSION` environment variable.
 
-Puzzle inputs, examples, and problem text are gitignored, per the
-[AoC request](https://adventofcode.com/about#faq_copying) not to publish them.
+Puzzle inputs and examples are gitignored; problem text is committed.
 
 ## Compile and Run
 
