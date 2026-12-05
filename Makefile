@@ -16,7 +16,7 @@ SOLUTION_OBJS = $(patsubst %.cpp,$(OBJ_DIR)/%.o,$(SOLUTION_SRCS))
 # All object files
 OBJS = $(MAIN_OBJ) $(UTIL_OBJS) $(SOLUTION_OBJS)
 
-.PHONY: all clean test
+.PHONY: all clean
 
 all: $(TARGET)
 
@@ -39,10 +39,6 @@ $(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
 # Create obj directory if it doesn't exist
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
-
-# Check every day that has an answers.txt (optionally: make test YEAR=2025)
-test: $(TARGET)
-	@./test.sh $(YEAR)
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)

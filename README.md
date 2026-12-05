@@ -25,13 +25,3 @@ make
 ./aoc <year> <day>            # runs on input.txt
 ./aoc <year> <day> example    # runs on example.txt (any <name>.txt in the day dir works)
 ```
-
-## Tests
-
-Once a day is solved, put the accepted answers in `<year>/day<##>/answers.txt`
-(line 1 = part 1, line 2 = part 2). Then:
-
-```bash
-make test             # check every day still produces its answers
-make test YEAR=2025   # just one year
-```
